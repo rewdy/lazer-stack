@@ -1,0 +1,16 @@
+image:
+  name: hashicorp/terraform:1.15.8
+  entrypoint: [""]
+
+stages:
+  - validate
+
+variables:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+
+terraform_validate:
+  stage: validate
+  script:
+    - terraform fmt -check -recursive
+    - for example in examples/*; do terraform -chdir="$example" init -backend=false -input=false; terraform -chdir="$example" validate; done
